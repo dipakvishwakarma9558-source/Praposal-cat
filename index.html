@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>I Love You 💝</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#ffccdc;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:cursive;
+    text-align:center;
+    overflow:hidden;
+}
+
+.container{
+    position:relative;
+}
+
+h1{
+    font-size:40px;
+    color:#d63384;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#yesBtn{
+    background:#28a745;
+    color:white;
+}
+
+#noBtn{
+    background:#dc3545;
+    color:white;
+    position:relative;
+}
+
+img{
+    width:250px;
+    margin-bottom:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img id="gif" src="" style="display:none;">
+
+    <h1 id="text">I Love You 💝</h1>
+
+    <button id="startBtn" onclick="start()">hmm</button>
+
+    <div id="options" style="display:none;">
+        <button id="yesBtn" onclick="yesClick()">Yes 🤭</button>
+        <button id="noBtn" onclick="noClick()">No 🙄</button>
+    </div>
+
+</div>
+
+<script>
+
+let noCount = 0;
+
+function start(){
+    document.getElementById("text").innerHTML="Do you love me ? 🧐";
+    document.getElementById("gif").src="gif1.gif";
+    document.getElementById("gif").style.display="block";
+    document.getElementById("startBtn").style.display="none";
+    document.getElementById("options").style.display="block";
+}
+
+function yesClick(){
+    document.getElementById("text").innerHTML="I Knew It 😍💍";
+    document.getElementById("gif").src="gif2.gif";
+    document.getElementById("noBtn").style.display="none";
+}
+
+function noClick(){
+    noCount++;
+
+    if(noCount==1){
+        document.getElementById("gif").src="gif3.gif";
+    }
+    else if(noCount==2){
+        document.getElementById("gif").src="gif4.gif";
+    }
+    else if(noCount==3){
+        document.getElementById("gif").src="gif5.gif";
+    }
+    else{
+        document.getElementById("gif").src="gif6.gif";
+
+        // Button bhagna start karega
+        let btn=document.getElementById("noBtn");
+        btn.style.position="absolute";
+        btn.style.left=Math.random()*300+"px";
+        btn.style.top=Math.random()*300+"px";
+    }
+}
+
+</script>
+
+</body>
+</html>
